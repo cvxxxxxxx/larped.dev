@@ -6,9 +6,9 @@ import { randomBytes } from 'node:crypto';
 const config=JSON.parse(readFileSync('wrangler.json','utf8'));
 const output='.wrangler.deploy.json';
 const databaseName='larped-profile-views';
-const bin=process.platform==='win32'?'npx.cmd':'npx';
+const bin=process.execPath;
 function run(args,{capture=false,input}={}){
-  const result=spawnSync(bin,['--no-install','wrangler',...args],{encoding:'utf8',env:{...process.env,CI:'true',WRANGLER_SEND_METRICS:'false'},stdio:[input===undefined?'ignore':'pipe',capture?'pipe':'inherit','inherit'],input,maxBuffer:8*1024*1024});
+  const result=spawnSync(bin,['node_modules/wrangler/bin/wrangler.js',...args],{encoding:'utf8',env:{...process.env,CI:'true',WRANGLER_SEND_METRICS:'false'},stdio:[input===undefined?'ignore':'pipe',capture?'pipe':'inherit','inherit'],input,maxBuffer:8*1024*1024});
   if(result.status!==0)throw Error('Wrangler command failed: '+args.join(' '));
   return result.stdout?.trim()||'';
 }
