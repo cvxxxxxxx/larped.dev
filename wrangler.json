@@ -14,9 +14,11 @@
     "directory": "dist/client",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/",
-      "/cvx",
-      "/api/*"
+      "/*",
+      "!/media/*",
+      "!/assets/*",
+      "!/fonts/*",
+      "!/favicon.svg"
     ]
   },
   "d1_databases": [
@@ -25,5 +27,26 @@
       "database_name": "larped-profile-views",
       "migrations_dir": "drizzle"
     }
-  ]
+  ],
+  "ratelimits": [
+    {
+      "name": "API_LIMIT",
+      "namespace_id": "30471",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
+    },
+    {
+      "name": "WRITE_LIMIT",
+      "namespace_id": "30472",
+      "simple": {
+        "limit": 24,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "GOOGLE_CLIENT_ID": "843281075812-n75oh1m8bvte78vs68voc2s7sf0m8rs3.apps.googleusercontent.com"
+  }
 }
