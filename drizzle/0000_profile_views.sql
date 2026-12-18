@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS profile_views (
+  profile TEXT PRIMARY KEY NOT NULL,
+  total INTEGER NOT NULL DEFAULT 0 CHECK(total >= 0)
+);

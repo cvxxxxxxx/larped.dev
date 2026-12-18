@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "larped-dev",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-01-01",
+  "keep_vars": true,
+  "routes": [
+    {
+      "pattern": "larped.xyz",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/cvx",
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "larped-profile-views",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
